@@ -2,6 +2,28 @@
 
 The examples below assume `DB` has been initialized and configured. For MariaDB/MySQL, use the matching async methods where noted.
 
+## Check and create a database
+
+SQLite exposes synchronous methods; MariaDB/MySQL use the async variants:
+
+```b4x
+#If MySQL Or MariaDB
+Wait For (DB.ExistAsync) Complete (DbFound As Boolean)
+#Else
+Dim DbFound As Boolean = DB.Exist
+#End If
+
+If DbFound = False Then
+	#If MySQL Or MariaDB
+	Wait For (DB.CreateDatabaseAsync) Complete (Success As Boolean)
+	#Else
+	Dim Success As Boolean = DB.CreateSQLite
+	#End If
+End If
+
+DB.Open
+```
+
 ## Create a table
 
 Create a table with default column definitions:
@@ -109,6 +131,14 @@ DB.Settings.DBFile = "app.db"
 DB.SQLitePassword = "mySecretPassword"
 DB.CreateSQLite
 DB.Open
+```
+
+## Batch queries
+
+Add queries to the batch instead of executing each one immediately, then run the batch:
+
+```b4x
+DB.QueryAddToBatch = True
 ```
 
 ## Inspect generated SQL

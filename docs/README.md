@@ -9,7 +9,7 @@
 
 MiniORMUtils is a lightweight ORM helper for creating database schemas and SQL queries in B4X applications. It supports SQLite on B4A, B4i, and B4J, and MariaDB/MySQL on B4J.
 
-> Current version: 6.04
+> Current version: 6.10
 
 ## Features
 

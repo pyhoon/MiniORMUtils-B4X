@@ -1,11 +1,11 @@
 # MiniORMUtils-B4X
-Version: 6.04
+Version: 6.10
 
 [![B4X](https://img.shields.io/badge/B4X-B4A%20%7C%20B4i%20%7C%20B4J-2563EB?style=flat-square)](https://www.b4x.com/)
 [![SQLite](https://img.shields.io/badge/SQLite-B4A%20%7C%20B4i%20%7C%20B4J-22B8EA?style=flat-square)](https://pyhoon.github.io/MiniORMUtils-B4X/#/getting-started)
 [![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-B4J-F5B700?style=flat-square)](https://pyhoon.github.io/MiniORMUtils-B4X/#/getting-started)
 [![License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-6.04-blue?style=flat-square)](manifest.txt)
+[![Version](https://img.shields.io/badge/version-6.10-blue?style=flat-square)](manifest.txt)
 [![Docs](https://img.shields.io/badge/docs-online-0E8FC0?style=flat-square)](https://pyhoon.github.io/MiniORMUtils-B4X/)
 
 📚 **[Full documentation](https://pyhoon.github.io/MiniORMUtils-B4X/)** · [Getting started](https://pyhoon.github.io/MiniORMUtils-B4X/#/getting-started) · [Usage guide](https://pyhoon.github.io/MiniORMUtils-B4X/#/usage) · [Reference](https://pyhoon.github.io/MiniORMUtils-B4X/#/reference)

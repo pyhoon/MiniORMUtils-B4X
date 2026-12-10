@@ -5,7 +5,7 @@ Type=Class
 Version=10.5
 @EndOfDesignText@
 ' Mini Object-Relational Mapper (ORM) class
-' Version 6.04
+' Version 6.10
 Sub Class_Globals
 	Private mSQL 					As SQL
 	Private mID 					As Int

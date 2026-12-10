@@ -27,9 +27,9 @@ Module2=|relative|..\MiniORM
 NumberOfFiles=6
 NumberOfLibraries=7
 NumberOfModules=2
-Version=10.5
+Version=10.7
 @EndOfDesignText@
-' Version 6.00
+' Version 6.10
 #Region Macros
 '#Macro: Title, Export as zip, ide://run?file=%B4X%\Zipper.jar&Args=%PROJECT_NAME%.zip
 #Macro: Title, Update Manifest, ide://run?file=%ADDITIONAL%\..\B4X\manifest-writer.jar&Args=%PROJECT%\..\..&Args=%PROJECT%\..\..&Args=Version&Args=6.01
@@ -50,7 +50,7 @@ Version=10.5
 #Else If MySQL
 	#AdditionalJar: mysql-connector-j-9.3.0
 #Else
-	#AdditionalJar: sqlite-jdbc-3.7.2
+	#AdditionalJar: sqlite-jdbc
 #End If
 Sub Process_Globals
 	Private fx As JFX

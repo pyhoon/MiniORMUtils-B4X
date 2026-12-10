@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="320" viewBox="0 0 820 320" role="img" aria-label="MiniORM B4X ORM Utilities">
+  <defs>
+    <clipPath id="db-body">
+      <path d="M50 80 V230 C50 248.8 94.8 264 150 264 C205.2 264 250 248.8 250 230 V80 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- database cylinder -->
+  <path d="M50 80 V230 C50 248.8 94.8 264 150 264 C205.2 264 250 248.8 250 230 V80 Z" fill="#0F2A44"/>
+  <ellipse cx="150" cy="80" rx="100" ry="34" fill="#22B8EA"/>
+  <ellipse cx="150" cy="80" rx="82" ry="25" fill="#6FD8F7"/>
+
+  <g clip-path="url(#db-body)" fill="none" stroke="#22B8EA" stroke-width="10" stroke-linecap="round">
+    <path d="M50 145 A100 34 0 0 0 250 145" opacity="0.9"/>
+    <path d="M50 196 A100 34 0 0 0 250 196" opacity="0.55"/>
+  </g>
+
+  <!-- sparkle / cross-platform accent -->
+  <polygon points="272,14 281,37 305,46 281,55 272,78 263,55 239,46 263,37" fill="#F5B700"/>
+
+  <!-- wordmark -->
+  <text x="296" y="160" font-family="'Segoe UI', Arial, sans-serif" font-size="92" font-weight="700" fill="#2563EB">MiniORM</text>
+  <text x="302" y="232" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5" fill="#0E8FC0">B4X ORM UTILITIES</text>
+</svg>

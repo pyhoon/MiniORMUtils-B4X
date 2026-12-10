@@ -1,11 +1,13 @@
 # MiniORMUtils-B4X
 Version: 6.04
 
+📚 **Documentation:** [Browse the documentation](https://pyhoon.github.io/MiniORMUtils-B4X/)
+
 A mini object–relational mapping (ORM) that can be use for creating db schema and SQL queries. \
 It is suitable for Web API Template or any database system. \
 Currently it supports **SQLite** (for B4A, B4i and B4J), **MariaDB** and **MySQL** (B4J only).
 
-<img src="https://github.com/pyhoon/MiniORMUtils-B4X/blob/main/miniorm.png" width="300" />
+<img src="miniorm.png" width="360" alt="MiniORM logo" />
 
 # Usage examples
 ## Initialize object
@@ -181,6 +183,30 @@ DB.WhereParam("c.id = ?", CategoryId)
 ## Show query logs
 ```b4x
 DB.ShowExtraLogs = True
+```
+
+## Use SQLCipher (encrypted SQLite)
+Set a password before creating/opening the database. For B4A the SQLCipher library is required; for B4J use a sqlite-jdbc build with SQLCipher support.
+
+```b4x
+DB.Initialize
+DB.Settings.DBFile = "app.db"
+DB.SQLitePassword = "mySecretPassword"
+DB.CreateSQLite
+DB.Open
+```
+
+Or via settings:
+
+```b4x
+Dim MS As MiniORMSettings
+MS.Initialize
+MS.DBType = DB.SQLITE
+MS.DBFile = "app.db"
+MS.SQLitePassword = "mySecretPassword"
+DB.Settings = MS
+DB.CreateSQLite
+DB.Open
 ```
 
 ## Add query to batch

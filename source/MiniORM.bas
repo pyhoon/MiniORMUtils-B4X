@@ -165,6 +165,7 @@ End Sub
 ' Create SQLite database. formerly InitializeSQLite
 Public Sub CreateSQLite As Boolean
 	Try
+		EnsureSQL
 		SetDefaultDir
 		#If B4J
 		If mSettings.SQLitePassword <> "" Then
@@ -200,7 +201,7 @@ End Sub
 ' Create MariaDB Or MySQL database
 Public Sub CreateDatabaseAsync As ResumableSub
 	Try
-		If mSQL.IsInitialized = False Then
+		If Opened = False Then
 			Wait For (InitSchemaAsync) Complete (Success As Boolean)
 			If Success = False Then
 				Return False
@@ -234,6 +235,7 @@ End Sub
 ' Asynchronously initialize SQL object to database schema e.g information_schema (MySQL, MariaDB)
 '<code>Wait For (DB.InitSchemaAsync) Complete (Success As Boolean)</code>
 Public Sub InitSchemaAsync As ResumableSub
+	EnsureSQL
 	Dim JdbcUrl As String = mSettings.JdbcUrl
 	JdbcUrl = JdbcUrl.Replace("{DbHost}", mSettings.DBHost)
 	JdbcUrl = JdbcUrl.Replace("{DbName}", "information_schema")
@@ -251,6 +253,7 @@ End Sub
 ' Initialize SQL object to database schema e.g information_schema (MySQL, MariaDB)
 '<code>DB.InitSchema</code>
 Public Sub InitSchema
+	EnsureSQL
 	Dim JdbcUrl As String = mSettings.JdbcUrl
 	JdbcUrl = JdbcUrl.Replace("{DbHost}", mSettings.DBHost)
 	JdbcUrl = JdbcUrl.Replace("{DbName}", "information_schema")
@@ -279,7 +282,7 @@ Public Sub ExistAsync As ResumableSub
 			'Return False
 			InitPool
 		End If		
-		If mSQL.IsInitialized = False Then
+		If Opened = False Then
 			Wait For (InitSchemaAsync) Complete (Success As Boolean)
 			If Success = False Then
 				Return False
@@ -300,9 +303,18 @@ Public Sub ExistAsync As ResumableSub
 End Sub
 #End If
 
+' Recreates mSQL if the user assigned Null to SQL
+Private Sub EnsureSQL
+	If mSQL = Null Then
+		Dim s As SQL
+		mSQL = s
+	End If
+End Sub
+
 ' Open database connection
 Public Sub Open As SQL
 	If Opened Then Return mSQL
+	EnsureSQL
 	SetDefaultDir
 	#If B4J
 	Select mDbType
@@ -335,6 +347,7 @@ End Sub
 ' Connect to database server (asynchronously connection)
 Public Sub OpenAsync As ResumableSub
 	Try
+		EnsureSQL
 		Select mDbType
 			Case MYSQL, MARIADB
 				mConnectionPool.GetConnectionAsync("Pool")
@@ -397,7 +410,7 @@ Public Sub GetDate As String
 				DateTime.DateFormat = CurrentDateFormat
 				Return DateValue
 		End Select
-		If mSQL.IsInitialized = False Then
+		If Opened = False Then
 			Open
 		End If
 		Dim str As String = mSQL.ExecQuerySingleResult(qry)
@@ -423,7 +436,7 @@ Public Sub GetDate2 As ResumableSub
 				DateTime.DateFormat = "yyyy-MM-dd"
 				Return DateTime.Date(DateTime.Now)
 		End Select
-		If mSQL.IsInitialized = False Then
+		If Opened = False Then
 			Open
 		End If
 		Dim str As String = mSQL.ExecQuerySingleResult(qry)
@@ -452,7 +465,7 @@ Public Sub GetDateTime As String
 				DateTime.DateFormat = CurrentDateFormat
 				Return DateValue
 		End Select
-		If mSQL.IsInitialized = False Then
+		If Opened = False Then
 			Open
 		End If
 		Dim str As String = mSQL.ExecQuerySingleResult(qry)
@@ -478,7 +491,7 @@ Public Sub GetDateTime2 As ResumableSub
 				DateTime.DateFormat = "yyyy-MM-dd HH:mm:ss"
 				Return DateTime.Date(DateTime.Now)
 		End Select
-		If mSQL.IsInitialized = False Then
+		If Opened = False Then
 			Open
 		End If
 		Dim str As String = mSQL.ExecQuerySingleResult(qry)

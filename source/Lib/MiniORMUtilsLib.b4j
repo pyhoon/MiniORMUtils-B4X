@@ -9,15 +9,16 @@ Library1=javaobject
 Library2=jcore
 Library3=jserver
 Library4=jsql
+Library5=sqlcipher
 Module1=|relative|..\MiniORM
 NumberOfFiles=1
-NumberOfLibraries=4
+NumberOfLibraries=5
 NumberOfModules=1
 Version=10.7
 @EndOfDesignText@
-' Version 6.10
+' Version 6.11
 #Region Macros
-#Macro: Title, Update Manifest, ide://run?file=%ADDITIONAL%\..\B4X\manifest-writer.jar&Args=%PROJECT%\..\..&Args=%PROJECT%\..\..&Args=Version&Args=6.10
+#Macro: Title, Update Manifest, ide://run?file=%ADDITIONAL%\..\B4X\manifest-writer.jar&Args=%PROJECT%\..\..&Args=%PROJECT%\..\..&Args=Version&Args=6.11
 #Macro: Title, Create B4xLib, ide://run?file=%JAVABIN%\jar.exe&WorkingDirectory=%PROJECT%\..&args=-cMf&args=..\release\MiniORMUtils.b4xlib&args=MiniORM.bas&args=..\manifest.txt&args=..\LICENSE
 #Macro: Title, Copy to AddLibs, ide://run?file=%COMSPEC%&args=/c&args=copy&args=%PROJECT%\..\..\release\*.b4xlib&args=%ADDITIONAL%\..\B4X
 #Macro: Title, Release folder, ide://run?file=%WINDIR%\SysWOW64\explorer.exe&Args=%PROJECT%\..\..\release
@@ -43,20 +44,21 @@ Version=10.7
 Sub Process_Globals
 	Private DB As MiniORM
 	Private DBS As MiniORMSettings 'ignore
-	Private Const COLOR_RED As Int = -65536
-	Private Const COLOR_BLUE As Int = -16776961
-	Private Const COLOR_MAGENTA As Int = -65281	
+	Private Const COLOR_RED As Int = 0xFFFF0000
+	Private Const COLOR_BLUE As Int = 0xFF0000FF
+	Private Const COLOR_MAGENTA As Int = 0xFFFF00FF	
 End Sub
 
 Sub AppStart (Args() As String)
 	Log("Starting tests...")
-	DB.Initialize
+	'DB.Initialize
 	'ConfigureDatabase
 	CreateQueries
 	StartMessageLoop
 End Sub
 
 Public Sub CreateQueries
+	DB.Initialize
 	DB.QueryExecute = False
 	'DB.OptionalNull = False
 	'DB.ShowExtraLogs = False
@@ -66,7 +68,7 @@ Public Sub CreateQueries
 	Wait For (DB.ExistAsync) Complete (DbFound As Boolean)
 	#Else
 	DB.DbType = DB.SQLITE
-	'DB.DbType = DB.MYSQL
+	'DB.SQLitePassword = "secret"
 	DB.OptionalNull = False
 	'DB.IfNotExist = True
 	DB.Defaults.NotNull = Array(DB.VARCHAR)
@@ -194,6 +196,7 @@ Public Sub ConfigureDatabase
 	#End If
 	Try
 		DB.Initialize
+		DB.SQLitePassword = "secret"
 		'DB.Settings = MS
 		DB.ShowExtraLogs = True
 		#If MariaDB Or MySQL
@@ -231,6 +234,7 @@ Private Sub CreateDatabase
 	#If MariaDB Or MySQL
 	Wait For (DB.CreateDatabaseAsync) Complete (Success As Boolean)
 	#Else
+	DB.SQLitePassword = "secret"
 	Dim Success As Boolean = DB.CreateSQLite
 	#End If
 	If Not(Success) Then

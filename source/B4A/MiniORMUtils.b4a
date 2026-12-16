@@ -28,8 +28,8 @@ Version=14.2
 @EndOfDesignText@
 #Region  Project Attributes 
 	#ApplicationLabel: MiniORM
-	#VersionCode: 16
-	#VersionName: 6.10
+	#VersionCode: 17
+	#VersionName: 6.11
 	'SupportedOrientations possible values: unspecified, landscape or portrait.
 	#SupportedOrientations: portrait
 	#CanInstallToExternalStorage: False
